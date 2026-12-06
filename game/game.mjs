@@ -3,6 +3,7 @@ import { cpuTarget, createMatch, heroMaxHp, heroes, resolve, roll, skipTurn } fr
 const app = document.querySelector("#app");
 const picks = [null, null];
 const dieFaces = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
+const formIcons = { heal: "❤️", defense: "🛡️", attack: "🗡️" };
 const rollDuration = 1250;
 const actionPause = 1150;
 let solo = false;
@@ -139,13 +140,16 @@ function fighterPanel(fighter, player, animation) {
   const reaction = hit ? "hit" : healed ? "healing" : animation.attacker === player ? "striking" : "";
   const victory = match.finished && match.winner === player;
   const defeated = match.finished && match.winner !== null && !victory;
+  const poisonStacks = fighter.poison.length;
+  const stunned = !match.finished && (fighter.stunned > 0 || (active && match.skipped));
+  const formIcon = formIcons[fighter.form];
   const feedback = match.pending
     ? `${playerName(match.active)} rolled ${match.pending.die}.`
     : match.last
       ? `${playerName(match.last.player)} ${match.last.message}`
       : "Roll 1–5 to attack or 6 to heal.";
   const turnMessage = match.start?.player === player ? match.start.message : "";
-  return `<section class="fighter player-${player} ${active ? "active" : ""} ${reaction} ${victory ? "victory" : ""} ${defeated ? "defeated" : ""}" aria-label="${playerName(player)}">
+  return `<section class="fighter player-${player} ${active ? "active" : ""} ${reaction} ${poisonStacks ? "poisoned" : ""} ${victory ? "victory" : ""} ${defeated ? "defeated" : ""}" aria-label="${playerName(player)}">
     ${victory ? `<div class="victory-banner" aria-hidden="true">
       <span class="victory-mark">★</span> Victory <span class="victory-mark">★</span>
     </div><div class="confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, i) =>
@@ -153,15 +157,18 @@ function fighterPanel(fighter, player, animation) {
     <div class="fighter-head"><span>${playerName(player)}</span>${active && !(solo && player === 1) ? "<span>Your turn</span>" : ""}</div>
     <h2>${hero.name}</h2>
     <div class="fighter-body">
-      ${art(fighter.id)}
+      <div class="fighter-portrait">
+        ${art(fighter.id)}
+        ${stunned ? `<div class="stun-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>` : ""}
+      </div>
       ${impacts.length ? `<div class="hp-pop" aria-hidden="true">${impacts.map(impact =>
         `<span class="${impact.healing ? "gain" : ""}">${impact.target === "pet" ? "Pet " : ""}${impact.healing ? "+" : "−"}${impact.change} HP</span>`
       ).join("")}</div>` : ""}
       <div class="fighter-stats">
         ${health("Hero", fighter.hp, heroMaxHp(fighter.id))}
         ${hero.petHp ? health(fighter.petHp ? "Pet" : "Pet down", fighter.petHp, hero.petHp) : ""}
-        ${fighter.form !== "normal" ? `<p class="fighter-status">${fighter.form} form</p>` : ""}
-        ${fighter.poison.length ? `<p class="fighter-status">Poisoned${fighter.poison.length > 1 ? ` × ${fighter.poison.length}` : ""}</p>` : ""}
+        ${formIcon ? `<p class="fighter-status fighter-form"><span aria-hidden="true">${formIcon}</span> ${fighter.form} form</p>` : ""}
+        ${poisonStacks ? `<p class="fighter-status">Poisoned${poisonStacks > 1 ? ` × ${poisonStacks}` : ""}</p>` : ""}
         ${fighter.stunned > 0 ? `<p class="fighter-status">Stunned · ${fighter.stunned} ${fighter.stunned === 1 ? "roll" : "rolls"} left</p>` : ""}
         <p class="ability"><strong>${hero.ability}</strong><br>${hero.description}</p>
       </div>

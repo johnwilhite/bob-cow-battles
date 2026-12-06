@@ -81,13 +81,39 @@ fieldset { min-width: 0; }
 .fighter.active { border-color: var(--player); box-shadow: inset 0 0 0 2px var(--player); }
 .fighter-head { display: flex; justify-content: space-between; color: var(--player); text-transform: uppercase; font-size: .75rem; font-weight: 850; letter-spacing: .08em; }
 h2 { font-size: clamp(1.5rem, 4vw, 2.75rem); line-height: 1.1; margin-bottom: .35rem; }
-.fighter-body { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1rem; }
-.fighter-body .hero-art { height: clamp(9rem, 29vw, 23rem); }
+.fighter-body {
+  --portrait-height: clamp(9rem, 29vw, 23rem);
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center; gap: 1rem; min-height: var(--portrait-height);
+}
+.fighter-portrait {
+  position: relative; justify-self: center;
+  width: min(100%, var(--portrait-height)); aspect-ratio: 1;
+}
+.fighter-portrait .hero-art { position: absolute; inset: 0; height: 100%; }
+.stun-stars {
+  position: absolute; z-index: 1; top: 9%; left: 50%; translate: -50%;
+  display: flex; align-items: center; gap: .2em; pointer-events: none;
+  color: #ffdb61; font-size: clamp(.85rem, 2.2vw, 1.5rem); line-height: 1;
+  -webkit-text-stroke: 1px #6c4416;
+  animation: stun-sway .55s ease-in-out infinite alternate;
+}
+.stun-stars span:nth-child(2) { translate: 0 -.3em; font-size: 1.2em; }
+@keyframes stun-sway {
+  from { transform: translateX(-24%) rotate(-9deg); }
+  to { transform: translateX(24%) rotate(9deg); }
+}
+.fighter.poisoned .hero-art {
+  --poison-tint: grayscale(1) sepia(.75) hue-rotate(65deg) saturate(2);
+  filter: var(--poison-tint);
+}
 .health-row { display: grid; grid-template-columns: 1fr auto; gap: .2rem; margin-bottom: .65rem; font-size: .84rem; }
 progress { grid-column: 1 / -1; width: 100%; height: .85rem; accent-color: var(--player); }
 .ability, .waiting, .feedback { font-size: .88rem; }
 .fighter-status { font-size: .82rem; font-weight: 750; text-transform: capitalize; }
 .fighter-status:last-of-type { margin-bottom: .35rem; }
+.fighter-form { display: flex; align-items: center; gap: .35em; }
+.fighter-form span { font-size: 1.1rem; line-height: 1; }
 .turn { display: flex; align-items: center; gap: .8rem; min-height: 5.3rem; margin-top: .4rem; }
 .arena { grid-template-columns: minmax(0, 1fr) clamp(3.5rem, 8vw, 6.5rem) minmax(0, 1fr); }
 .dice-tray {
@@ -128,7 +154,7 @@ progress { grid-column: 1 / -1; width: 100%; height: .85rem; accent-color: var(-
 @keyframes heal-flash { 35% { background-color: #c4e9ae; } }
 @keyframes lift { 40% { translate: 0 -7px; } }
 .hp-pop {
-  pointer-events: none; position: absolute; z-index: 1; top: .2rem; left: 50%;
+  pointer-events: none; position: absolute; z-index: 2; top: .2rem; left: 50%;
   translate: -50%; padding: .18rem .55rem; border-radius: .5rem;
   white-space: nowrap; font-weight: 900; color: #7d271c; background: #fff5e7;
   animation: float-hp 1.34s .2s ease-out both;
@@ -154,7 +180,7 @@ progress { grid-column: 1 / -1; width: 100%; height: .85rem; accent-color: var(-
   animation: victory-reveal .95s .9s both;
 }
 .victory-mark { color: #9d601e; }
-.fighter.defeated .hero-art { opacity: .58; filter: grayscale(.85); animation: defeat .65s .9s both; }
+.fighter.defeated .hero-art { opacity: .58; filter: var(--poison-tint, grayscale(.85)); animation: defeat .65s .9s both; }
 .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
 .confetti i {
   position: absolute; z-index: 1; top: 35%; left: var(--x);
@@ -171,7 +197,7 @@ progress { grid-column: 1 / -1; width: 100%; height: .85rem; accent-color: var(-
   0% { opacity: 0; transform: translateY(12px) scale(.68) rotate(-8deg); }
   55% { opacity: 1; transform: scale(1.12) rotate(2deg); }
 }
-@keyframes defeat { from { opacity: 1; filter: grayscale(0); } }
+@keyframes defeat { from { opacity: 1; filter: var(--poison-tint, grayscale(0)); } }
 @keyframes scatter {
   0% { opacity: 0; transform: translate(0, 30px) rotate(0); }
   38% { opacity: 1; transform: translate(var(--drift), -76px) rotate(160deg); }
@@ -185,8 +211,7 @@ progress { grid-column: 1 / -1; width: 100%; height: .85rem; accent-color: var(-
 .match-table .match-header { display: none; }
 .match-table .player-1 { transform: rotate(180deg); }
 .match-table .fighter { padding: .55rem .85rem; }
-.match-table .fighter-body { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-.match-table .fighter-body .hero-art { height: clamp(4rem, 15dvh, 12rem); }
+.match-table .fighter-body { --portrait-height: clamp(4rem, 15dvh, 12rem); grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 .match-table h2 { font-size: clamp(1.25rem, 3dvh, 2rem); }
 .match-table .turn { min-height: 3rem; }
 .match-table .dice-tray { --throw: 0; --rebound: 0; --drop: 70%; width: 7rem; height: 3.5rem; align-self: center; }
@@ -206,8 +231,7 @@ progress { grid-column: 1 / -1; width: 100%; height: .85rem; accent-color: var(-
   .match-side { padding: .45rem; }
   .match-side .arena { gap: .25rem; grid-template-columns: minmax(0, 1fr) 3.1rem minmax(0, 1fr); }
   .match-side .fighter { padding: .6rem; }
-  .match-side .fighter-body { grid-template-columns: 1fr; gap: .35rem; }
-  .match-side .fighter-body .hero-art { height: 8rem; }
+  .match-side .fighter-body { --portrait-height: 8rem; grid-template-columns: 1fr; gap: .35rem; }
   .match-side .turn { flex-wrap: wrap; }
 }
 @media (max-height: 650px) {
@@ -215,7 +239,7 @@ progress { grid-column: 1 / -1; width: 100%; height: .85rem; accent-color: var(-
   .match-table .health-row { margin-bottom: .3rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cpu-picked .cpu-preview { animation: none; }
+  .cpu-picked .cpu-preview, .stun-stars { animation: none; }
   .tumbling, .landed, .fighter, .fighter .fighter-body { animation: none !important; }
   .hit { background-color: #f4cabd; }
   .healing { background-color: #d2e8bd; }
