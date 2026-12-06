@@ -135,6 +135,9 @@ function fighterPanel(fighter, player, animation) {
   const hero = heroes[fighter.id];
   const active = match.active === player && !match.finished;
   const impacts = animation.impacts.filter(impact => impact.player === player && impact.change > 0);
+  const shieldBlock = fighter.id === "shieldbearer"
+    ? animation.impacts.find(impact => impact.player === player && impact.blocked)?.blocked
+    : 0;
   const hit = impacts.some(impact => !impact.healing);
   const healed = impacts.some(impact => impact.healing);
   const reaction = hit ? "hit" : healed ? "healing" : animation.attacker === player ? "striking" : "";
@@ -160,6 +163,7 @@ function fighterPanel(fighter, player, animation) {
       <div class="fighter-portrait">
         ${art(fighter.id)}
         ${stunned ? `<div class="stun-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>` : ""}
+        ${shieldBlock ? `<div class="shield-block" aria-hidden="true"><span>🛡️</span><strong>Blocked ${shieldBlock}</strong></div>` : ""}
       </div>
       ${impacts.length ? `<div class="hp-pop" aria-hidden="true">${impacts.map(impact =>
         `<span class="${impact.healing ? "gain" : ""}">${impact.target === "pet" ? "Pet " : ""}${impact.healing ? "+" : "−"}${impact.change} HP</span>`

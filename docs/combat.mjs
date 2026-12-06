@@ -142,7 +142,7 @@ export function resolve(match, target) {
   const effects = [healing
     ? petWasDown ? `The pet is back with ${change} HP!` : `${name} recovered ${change} HP.`
     : `${name} took ${change} damage.`];
-  const impacts = [{ player: recipientPlayer, target, healing, change }];
+  const impacts = [{ player: recipientPlayer, target, healing, change, blocked }];
 
   if (blocked) effects.push(`Blocked ${blocked} damage.`);
   if (!healing && target === "pet" && recipient.petHp === 0) effects.push("The pet is down!");
