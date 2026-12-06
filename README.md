@@ -4,12 +4,6 @@ A dice battle game by Harrison with eight playable heroes.
 
 **[Play Bob Cow Battles](https://johnwilhite.github.io/bob-cow-battles/)**
 
-## GitHub Pages
-
-The game’s entry point is `docs/index.html`. In the repository’s
-**Settings → Pages**, choose **Deploy from a branch**, select **main** and
-**/docs**, then click **Save**.
-
 ## How to play
 
 In **1 player**, pick your hero and start the battle to see the CPU shuffle
