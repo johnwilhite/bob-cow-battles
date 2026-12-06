@@ -3,23 +3,24 @@
 ## What this is
 
 Bob Cow Battles is Harrison's turn-based dice battle game. This project contains
-the browser adaptation under `game/`, a Python Monte Carlo balance simulator
+the browser adaptation under `docs/`, a Python Monte Carlo balance simulator
 under `sims/`, and Harrison's original board and hero cards under
 `source_assets/`.
 
 ## Browser game
 
-- Run `python3 -m http.server 8000 --directory game` from the project root and
+- Run `python3 -m http.server 8000 --directory docs` from the project root and
   open `http://localhost:8000`. The game uses plain HTML, CSS, and JavaScript
   modules with no external dependencies. The standalone `Bob-Cow-Battles.html`
   export embeds its assets and opens directly in a browser.
+- GitHub Pages publishes `docs/` from `main`. Its entry point is `docs/index.html`.
 - The browser build has all eight playable heroes. In **1 player**, the CPU gets
   a random hero different from the player's pick. In **2 players**, players
   choose distinct heroes and select **Side by side** or **Across the table**.
   Tabletop rotates Player 2's panel 180 degrees. Player 1 starts the first
   battle. Rematches keep the matchup and alternate the starter.
-- `game/combat.mjs` owns combat rules and stats. `game/game.mjs` handles UI
-  and interaction. `game/style.css` handles layout and animation. Compare
+- `docs/combat.mjs` owns combat rules and stats. `docs/game.mjs` handles UI
+  and interaction. `docs/style.css` handles layout and animation. Compare
   combat behavior with `sims/dice_battle_sim.py` when updating hero mechanics.
   Humans choose between hero and pet targets when applicable, including healing
   or reviving a downed pet. The CPU uses the simulator's targeting and healing
@@ -34,11 +35,11 @@ under `sims/`, and Harrison's original board and hero cards under
 
 All eight portraits are approved. Use the transparent PNGs in
 [Bob-Cow-Battles-Hero-Art.zip](https://chatgpt.com/library?file_id=libfile_73f6cfe74a388191a202350fa97ee92a&account_id=personal).
-All eight PNGs in `game/art/` match the approved archive. The standalone
+All eight PNGs in `docs/art/` match the approved archive. The standalone
 browser export embeds those same portraits.
 
-- The browser uses `game/art/axe.png` for `big-axe.png` and
-  `game/art/trainer.png` for `beast-trainer.png`. The six other filenames match.
+- The browser uses `docs/art/axe.png` for `big-axe.png` and
+  `docs/art/trainer.png` for `beast-trainer.png`. The six other filenames match.
 - Keep future art edits localized and preserve Harrison's poses and pencil
   texture. The approved Beast Trainer holds a short sword beside a leaping
   orange tabby. Big Axe and Big Hammer each use a two-handed grip.
