@@ -107,6 +107,11 @@ function health(label, value, max) {
   </div>`;
 }
 
+function canRoll() {
+  return match && !match.finished && !match.skipped && !match.pending && !rolling &&
+    match.rolls.length === 0 && (!solo || match.active === 0);
+}
+
 function turnControls(player) {
   if (match.finished) {
     const result = match.winner === null ? "Draw!" : solo && match.winner === 0 ? "You win!" : `${playerName(match.winner)} wins!`;
@@ -125,7 +130,7 @@ function turnControls(player) {
       `<button class="primary" data-target="${choice}">${choice === "hero" ? "Hero" : petLabel}</button>`).join("")}</div></div>`;
   }
   const dual = heroes[match.fighters[player].id].dice === 2;
-  if (rolling || match.rolls.length) {
+  if (!canRoll()) {
     return `<button class="primary" disabled>${dual ? `Rolling die ${match.rolls.length + 1} of 2…` : "Rolling…"}</button>`;
   }
   return `<button class="primary" data-action="roll">${dual ? "Roll two dice" : "Roll die"}</button>`;
@@ -200,7 +205,10 @@ function battle(focus, action, start) {
     <header class="match-header"><span>Bob Cow Battles</span><span>Turn ${match.turns + Number(!match.finished)}</span></header>
     <div class="arena">
       ${fighterPanel(match.fighters[0], 0, animation)}
-      <div class="dice-tray from-${match.active}" aria-hidden="true"><div class="die ${dieClass}" style="--roll-duration:${rollDuration}ms">${pips(face)}</div></div>
+      <button type="button" class="dice-tray from-${match.active}" data-action="roll"
+        aria-label="${heroes[match.fighters[match.active].id].dice === 2 ? "Roll two dice" : "Roll die"}" ${canRoll() ? "" : "disabled"}>
+        <span class="die ${dieClass}" aria-hidden="true" style="--roll-duration:${rollDuration}ms">${pips(face)}</span>
+      </button>
       ${fighterPanel(match.fighters[1], 1, animation)}
     </div>
   </div>`;
@@ -276,7 +284,7 @@ app.addEventListener("click", event => {
     setup();
     app.querySelector(".begin").focus();
   }
-  if (action === "roll" && !rolling) rollDie();
+  if (action === "roll" && canRoll()) rollDie();
   if (target) {
     const previousStart = match.start;
     resolve(match, target);

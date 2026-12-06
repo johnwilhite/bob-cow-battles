@@ -149,9 +149,11 @@ progress { grid-column: 1 / -1; width: 100%; height: .85rem; accent-color: var(-
   --rebound: 17%;
   --drop: -42%;
   display: grid; place-items: center; align-self: center;
-  min-width: 0; height: clamp(5rem, 11vw, 8rem);
+  min-width: 0; height: clamp(5rem, 11vw, 8rem); padding: 0;
   border: 1px dashed var(--line); border-radius: 45%; background: #e8d9bd80;
 }
+.dice-tray:disabled { opacity: 1; }
+.dice-tray:hover:not(:disabled) { background: #e8d9bd; }
 .dice-tray.from-1 { --throw: 70%; --rebound: -17%; }
 .die {
   display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr);
