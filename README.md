@@ -2,11 +2,7 @@
 
 A dice battle game by Harrison with eight playable heroes.
 
-[Play Bob Cow Battles](https://johnwilhite.github.io/bob-cow-battles/)
-
-From the project root, run `python3 -m http.server 8000 --directory docs` and
-open http://localhost:8000. The game is entirely client-side and has no
-external dependencies.
+**[Play Bob Cow Battles](https://johnwilhite.github.io/bob-cow-battles/)**
 
 ## GitHub Pages
 
